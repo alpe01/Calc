@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나만의 계산기</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"맑은 고딕",sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#dff6ff,#bfefff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    width:380px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    border:5px solid #87CEFA;
+}
+
+h1{
+    text-align:center;
+    color:#1565C0;
+    font-size:32px;
+    margin-bottom:15px;
+    text-shadow:2px 2px white;
+}
+
+.decorate{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:10px;
+    color:#ff9800;
+}
+
+.display{
+    width:100%;
+    height:65px;
+    font-size:30px;
+    text-align:right;
+    padding:10px;
+    border:none;
+    border-radius:15px;
+    background:#eef9ff;
+    margin-bottom:20px;
+    box-shadow: inset 0 0 8px #8fd3ff;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    height:65px;
+    font-size:24px;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    transition:.2s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.number{
+    background:#fff9c4;
+}
+
+.operator{
+    background:#ffd180;
+}
+
+.equal{
+    background:#81c784;
+    color:white;
+}
+
+.clear{
+    background:#ef5350;
+    color:white;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    font-size:18px;
+    color:#1565C0;
+    font-weight:bold;
+}
+
+.math{
+    margin-top:10px;
+    text-align:center;
+    color:#5c6bc0;
+    font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌟 나만의 계산기 🌟</h1>
+
+<div class="decorate">
+📐 ➕ ✖️ ➗ 📚 ⭐
+</div>
+
+<input type="text" id="display" class="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="operator" onclick="append('/')">÷</button>
+<button class="operator" onclick="append('*')">×</button>
+<button class="operator" onclick="append('-')">-</button>
+
+<button class="number" onclick="append('7')">7</button>
+<button class="number" onclick="append('8')">8</button>
+<button class="number" onclick="append('9')">9</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button class="number" onclick="append('4')">4</button>
+<button class="number" onclick="append('5')">5</button>
+<button class="number" onclick="append('6')">6</button>
+<button class="equal" onclick="calculate()" rowspan="2">=</button>
+
+<button class="number" onclick="append('1')">1</button>
+<button class="number" onclick="append('2')">2</button>
+<button class="number" onclick="append('3')">3</button>
+
+<button class="number" onclick="append('0')">0</button>
+<button class="number" onclick="append('.')">.</button>
+<button class="operator" onclick="backspace()">←</button>
+
+</div>
+
+<div class="math">
+🧮 수학 천재가 사용하는 계산기 📖✨
+</div>
+
+<div class="footer">
+🚫 다른 사람 사용 금지 🚫
+</div>
+
+</div>
+
+<script>
+
+const display=document.getElementById("display");
+
+function append(value){
+    display.value+=value;
+}
+
+function clearDisplay(){
+    display.value="";
+}
+
+function backspace(){
+    display.value=display.value.slice(0,-1);
+}
+
+function calculate(){
+    try{
+        display.value=eval(display.value);
+    }
+    catch{
+        display.value="오류!";
+    }
+}
+
+</script>
+
+</body>
+</html>
